@@ -7,8 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProfilePage() {
+  const { toast } = useToast();
+  const [name, setName] = useState('User Name');
+  const [email, setEmail] = useState('user.name@example.com');
   const [avatarPreview, setAvatarPreview] = useState<string>(
     'https://picsum.photos/seed/avatar/100/100'
   );
@@ -31,6 +35,14 @@ export default function ProfilePage() {
     fileInputRef.current?.click();
   };
 
+  const handleSaveChanges = () => {
+    // In a real app, you would save the data to a backend.
+    toast({
+      title: 'Profile Updated',
+      description: 'Your changes have been saved successfully.',
+    });
+  };
+
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto">
@@ -45,8 +57,8 @@ export default function ProfilePage() {
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
               <div className="space-y-1">
-                <h2 className="text-2xl font-bold">User Name</h2>
-                <p className="text-muted-foreground">user.name@example.com</p>
+                <h2 className="text-2xl font-bold">{name}</h2>
+                <p className="text-muted-foreground">{email}</p>
                 <Input
                   type="file"
                   ref={fileInputRef}
@@ -63,18 +75,23 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
-                  <Input id="name" defaultValue="User Name" />
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
                   <Input
                     id="email"
                     type="email"
-                    defaultValue="user.name@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
               </div>
-              <Button>Save Changes</Button>
+              <Button onClick={handleSaveChanges}>Save Changes</Button>
             </div>
           </CardContent>
         </Card>
