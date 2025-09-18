@@ -68,7 +68,3 @@ To run the Genkit development server for testing and debugging flows:
 ```bash
 npm run genkit:dev
 ```
-
-## 📄 License
-
-This project is open-source and available for use.
