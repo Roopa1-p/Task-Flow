@@ -8,28 +8,19 @@ import { Button } from '@/components/ui/button';
 import { PlusCircle, Wand2 } from 'lucide-react';
 import { AddTaskDialog } from '@/components/dashboard/add-task-dialog';
 import type { Task } from '@/lib/types';
-import { mockTasks } from '@/lib/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { autoRescheduleOverdueTasks } from '@/ai/flows/auto-reschedule-overdue-tasks';
 
-export function DashboardClient() {
-  const [tasks, setTasks] = useState<Task[]>(mockTasks);
+interface DashboardClientProps {
+  tasks: Task[];
+  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  onAddTask: (task: Omit<Task, 'id' | 'completed' | 'subtasks' | 'streak'>) => void;
+}
+
+export function DashboardClient({ tasks, setTasks, onAddTask }: DashboardClientProps) {
   const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
   const [isRescheduling, setIsRescheduling] = useState(false);
   const { toast } = useToast();
-
-  const handleAddTask = (
-    newTaskData: Omit<Task, 'id' | 'completed' | 'subtasks' | 'streak'>
-  ) => {
-    const taskToAdd: Task = {
-      ...newTaskData,
-      id: `task-${Date.now()}`,
-      completed: false,
-      subtasks: [],
-      streak: newTaskData.isHabit ? 0 : undefined,
-    };
-    setTasks((prevTasks) => [taskToAdd, ...prevTasks]);
-  };
 
   const toggleTaskCompletion = (taskId: string) => {
     setTasks(
@@ -128,7 +119,7 @@ export function DashboardClient() {
       <AddTaskDialog
         isOpen={isAddTaskOpen}
         onOpenChange={setIsAddTaskOpen}
-        onAddTask={handleAddTask}
+        onAddTask={onAddTask}
       />
     </>
   );

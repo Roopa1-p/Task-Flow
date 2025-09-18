@@ -3,7 +3,7 @@
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, Bell, CheckCircle } from 'lucide-react';
+import { Search, Bell, CheckCircle, MessageCircle } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -16,8 +16,9 @@ import {
 import { PomodoroTimer } from '@/components/dashboard/pomodoro-timer';
 import Link from 'next/link';
 import { ThemeToggle } from '../theme-toggle';
+import type { ChatbotProps } from '@/components/chatbot/chatbot-widget';
 
-export function AppHeader() {
+export function AppHeader({ toggleChatbot }: Pick<ChatbotProps, 'toggleChatbot'>) {
   const notifications = [
     {
       id: 1,
@@ -50,6 +51,15 @@ export function AppHeader() {
       <div className="flex items-center gap-4">
         <PomodoroTimer />
         <ThemeToggle />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full"
+          onClick={toggleChatbot}
+        >
+          <MessageCircle className="h-5 w-5" />
+          <span className="sr-only">Toggle Chatbot</span>
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
@@ -94,7 +104,9 @@ export function AppHeader() {
             <DropdownMenuItem asChild>
               <Link href="/profile">Profile</Link>
             </DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/settings">Settings</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Logout</DropdownMenuItem>
           </DropdownMenuContent>
