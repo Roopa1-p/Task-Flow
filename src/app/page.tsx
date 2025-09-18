@@ -1,3 +1,10 @@
+import { AppLayout } from '@/components/layout/app-layout';
+import { DashboardClient } from '@/components/dashboard/dashboard-client';
+
 export default function Home() {
-  return <></>;
+  return (
+    <AppLayout>
+      <DashboardClient />
+    </AppLayout>
+  );
 }
