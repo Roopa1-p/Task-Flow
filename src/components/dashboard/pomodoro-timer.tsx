@@ -19,29 +19,23 @@ export function PomodoroTimer() {
   }, []);
 
   useEffect(() => {
-    if (!isClient) return;
+    if (!isClient || !isActive) return;
 
     let interval: NodeJS.Timeout | null = null;
-    if (isActive) {
-      interval = setInterval(() => {
-        if (seconds > 0) {
-          setSeconds((s) => s - 1);
-        }
-        if (seconds === 0) {
-          if (minutes === 0) {
-            clearInterval(interval!);
-            // You can add a sound or notification here
-            setIsActive(false);
-            // Maybe switch to a break timer
-          } else {
-            setMinutes((m) => m - 1);
-            setSeconds(59);
-          }
-        }
-      }, 1000);
-    } else if (!isActive && seconds !== 0) {
-      clearInterval(interval!);
-    }
+    interval = setInterval(() => {
+      if (seconds > 0) {
+        setSeconds((s) => s - 1);
+      } else if (minutes > 0) {
+        setMinutes((m) => m - 1);
+        setSeconds(59);
+      } else {
+        clearInterval(interval!);
+        setIsActive(false);
+        // You can add a sound or notification here
+        // Maybe switch to a break timer
+      }
+    }, 1000);
+    
     return () => {
       if (interval) clearInterval(interval);
     };
@@ -57,14 +51,6 @@ export function PomodoroTimer() {
     setIsActive(false);
   };
 
-  if (!isClient) {
-    return (
-      <Button variant="outline" size="icon" disabled>
-        <Timer className="h-5 w-5" />
-      </Button>
-    );
-  }
-
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -72,21 +58,23 @@ export function PomodoroTimer() {
           <Timer className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-4">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="text-5xl font-mono font-bold text-foreground">
-            {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
-          </div>
-          <div className="flex space-x-2">
-            <Button onClick={toggle} size="icon">
-              {isActive ? <Pause /> : <Play />}
-            </Button>
-            <Button onClick={reset} variant="secondary" size="icon">
-              <RefreshCw />
-            </Button>
-          </div>
-        </div>
-      </PopoverContent>
+      {isClient && (
+         <PopoverContent className="w-auto p-4">
+         <div className="flex flex-col items-center space-y-4">
+           <div className="text-5xl font-mono font-bold text-foreground">
+             {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+           </div>
+           <div className="flex space-x-2">
+             <Button onClick={toggle} size="icon">
+               {isActive ? <Pause /> : <Play />}
+             </Button>
+             <Button onClick={reset} variant="secondary" size="icon">
+               <RefreshCw />
+             </Button>
+           </div>
+         </div>
+       </PopoverContent>
+      )}
     </Popover>
   );
 }
