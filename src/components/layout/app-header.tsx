@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { PomodoroTimer } from '@/components/dashboard/pomodoro-timer';
 import Link from 'next/link';
+import { ThemeToggle } from '../theme-toggle';
 
 export function AppHeader() {
   const notifications = [
@@ -48,6 +49,7 @@ export function AppHeader() {
       </div>
       <div className="flex items-center gap-4">
         <PomodoroTimer />
+        <ThemeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
